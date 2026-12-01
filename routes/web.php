@@ -33,3 +33,7 @@ Route::get('/departamentos', function () {
         'departamentos' => $departamentos,
     ]);
 });
+
+Route::get('/departamentos/create', function () {
+    return view('departamentos.create');
+});
