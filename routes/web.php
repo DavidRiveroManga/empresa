@@ -37,3 +37,21 @@ Route::get('/departamentos', function () {
 Route::get('/departamentos/create', function () {
     return view('departamentos.create');
 });
+
+Route::post('/departamentos', function () {
+    $codigo = request('codigo');
+    $denominacion = request('denominacion');
+
+    DB::insert('INSERT INTO departamentos (codigo, denominacion)
+                VALUES (?, ?)', [
+        $codigo,
+        $denominacion,
+    ]);
+
+    return redirect('/departamentos');
+});
+
+Route::delete('/departamentos/{id}', function ($id) {
+    DB::delete('DELETE FROM departamentos WHERE id = ?', [$id]);
+    return redirect('/departamentos');
+});
