@@ -82,3 +82,77 @@ Route::put('/departamentos/{id}', function ($id) {
 
     return redirect('/departamentos');
 });
+
+Route::get('/empleados', function() {
+    $empleados =  DB::select('SELECT * FROM empleados');
+    return view('empleados.index', ['empleados' => $empleados]);
+});
+
+Route::get('/empleados/create', function() {
+    $empleados =  DB::select('SELECT * FROM empleados');
+    return view('empleados.create', ['empleados' => $empleados]);
+});
+
+Route::post('/empleados', function(){
+    $nombre = request('nombre');
+    $numero = request('numero');
+    $fechanac = request('fechanac');
+    $codpostal = request('codpostal');
+    $departamento_id = request('departamento_id');
+
+    DB::insert('INSERT INTO empleados (nombre, numero, fechanac, codpostal, departamento_id) VALUES (?,?,?,?,?)', [
+        $nombre,
+        $numero,
+        $fechanac,
+        $codpostal,
+        $departamento_id,
+    ]);
+    return redirect('/empleados');
+
+});
+
+Route::delete('/empleados/{id}', function($id) {
+    DB::delete('DELETE FROM empleados WHERE id = ?', [$id]);
+    return redirect('/empleados');
+
+});
+
+Route::get('/empleados/{id}/edit', function($id){
+    $empleados = DB::select('SELECT * FROM empleados WHERE id = ?', [$id]);
+    return view('empleados.edit', [
+        'empleado' => $empleados[0],
+    ]);
+});
+
+Route::put('/empleados/{id}', function($id) {
+    $numero = request('numero');
+    $nombre = request('nombre');
+    $apellidos = request('apellidos');
+    $fechanac = request('fechanac');
+    $codpostal = request('codpostal');
+    $telefono = request('telefono');
+    $departamentoId = request('departamento_id');
+
+    $apellidos = $apellidos !== '' ? $apellidos : null;
+    $telefono = $telefono !== '' ? $telefono : null;
+
+    DB::update('UPDATE empleados
+                SET numero = ?,
+                    nombre = ?,
+                    apellidos = ?,
+                    fechanac = ?,
+                    codpostal = ?,
+                    telefono = ?,
+                    departamento_id = ?
+                WHERE id = ?', [
+                    $numero,
+                    $nombre,
+                    $apellidos,
+                    $fechanac,
+                    $codpostal,
+                    $telefono,
+                    $departamentoId,
+                    $id,
+                ]);
+    return redirect('/empleados');
+});
